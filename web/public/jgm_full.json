@@ -121473,7 +121473,7 @@
           "situacion": 1
         },
         {
-          "entidad": "Asociación Mutual del Personal Jerárquico de Bancos Oficiales Nacional",
+          "entidad": "Asociación Mutual del Personal Jerárquico de Bancos Oficiales Nacionales",
           "fecha": "2025-09",
           "monto": 27,
           "situacion": 1
@@ -121492,12 +121492,6 @@
         },
         {
           "entidad": "Asociación Mutual del Personal Jerárquico de Bancos Oficiales Nacionales",
-          "fecha": "2025-09",
-          "monto": 27,
-          "situacion": 1
-        },
-        {
-          "entidad": "Asociación Mutual del Personal Jerárquico de Bancos Oficiales Nacional",
           "fecha": "2025-10",
           "monto": 27,
           "situacion": 1
@@ -121512,12 +121506,6 @@
           "entidad": "BANCO DE LA NACION ARGENTINA",
           "fecha": "2025-10",
           "monto": 6582,
-          "situacion": 1
-        },
-        {
-          "entidad": "Asociación Mutual del Personal Jerárquico de Bancos Oficiales Nacionales",
-          "fecha": "2025-10",
-          "monto": 27,
           "situacion": 1
         },
         {

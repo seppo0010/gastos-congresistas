@@ -64,17 +64,31 @@ def print_progress(current, total, filename):
     sys.stdout.write(f'\r[{bar}] {percent}% | {current}/{total} | {display_name:<40}')
     sys.stdout.flush()
 
+# Entidades que el BCRA informó con más de un nombre → nombre actual.
+# Sin unificarlas, la misma deuda se cuenta dos veces en el mismo mes.
+ALIAS_ENTIDADES = {
+    'BANCO DE LA PAMPA S.A.': 'BANCO DE LA PAMPA SA',
+    'BANCO DE SERVICIOS FINANCIEROS S.A.': 'BANCO DE SERVICIOS FINANCIEROS CARREFOUR SAU',
+    'NARANJA DIGITAL COMPAÑIA FINANCIERA S.A.U.': 'NARANJA DIGITAL COMPAÑÍA FINANCIERA S.A.U.',
+    'TARJETA NARANJA S.A.': 'TARJETA NARANJA S.A.U.',
+    'Asociación Mutual del Personal Jerárquico de Bancos Oficiales Nacional':
+        'Asociación Mutual del Personal Jerárquico de Bancos Oficiales Nacionales',
+    'Palmares Cooperativa de Vivienda, Crédito, Consumo y Servicios Sociale':
+        'Palmares Cooperativa de Vivienda, Crédito, Consumo y Servicios Sociales Ltda.',
+}
+
 def clean_entity_name(entity):
     entity = entity.replace('S. A. U.', 'S.A.U.')
     entity = entity.replace('S. A.', 'S.A.')
     entity = entity.replace('S. R. L.', 'S.R.L.')
-    entity = entity.replace('BANCO DE LA PAMPA SOCIEDAD DE ECONOMÍA MIXTA', 'BANCO DE LA PAMPA S.A.')
+    entity = entity.replace('BANCO DE LA PAMPA SOCIEDAD DE ECONOMÍA MIXTA', 'BANCO DE LA PAMPA SA')
     entity = entity.replace('BANCO DE GALICIA Y BUENOS AIRES S.A.U.', 'BANCO DE GALICIA Y BUENOS AIRES S.A.')
     entity = entity.replace('BANCO SANTANDER ARGENTINA SOCIEDAD ANONIMA', 'BANCO SANTANDER ARGENTINA S.A.')
     entity = entity.replace('BANCO PROVINCIA DE TIERRA DEL FUEGO O. P.', 'BANCO PROVINCIA DE TIERRA DEL FUEGO')
     entity = entity.replace('NUEVO BANCO DEL CHACO SA', 'NUEVO BANCO DEL CHACO S.A.')
     entity = entity.replace('NUEVO BANCO DE SANTA FE SOCIEDAD ANONIMA', 'NUEVO BANCO DE SANTA FE SA')
-    return " ".join(entity.split())
+    entity = " ".join(entity.split())
+    return ALIAS_ENTIDADES.get(entity, entity)
 
 # --- 3. PARSER PRINCIPAL ---
 def parse_bcra_pdfs(pdf_paths):

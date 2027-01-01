@@ -73,6 +73,15 @@ def leer_api(cuit, cache_dir, hasta):
     return registros
 
 
+def unificar_entidades(persona):
+    """Normaliza los nombres de entidad ya publicados y elimina los duplicados resultantes."""
+    historial = {}
+    for h in persona['historial']:
+        h['entidad'] = clean_entity_name(h['entidad'])
+        historial[h['entidad'], h['fecha']] = h
+    persona['historial'] = list(historial.values())
+
+
 def actualizar(persona, registros, meta, cargo):
     historial = {(h['entidad'], h['fecha']): h for h in persona['historial']}
     for (entidad, fecha), (monto, situacion) in registros.items():
@@ -166,6 +175,8 @@ def main():
         familiares = actualizados = 0
 
         for persona in grupo['data']:
+            for p in [persona, *persona.get('familiares', [])]:
+                unificar_entidades(p)
             registros = api[persona['cuit']]
             actualizar(persona, registros, meta, persona.get('cargo', 'Legislador'))
             persona['situacion_bcra'] = max(
@@ -175,11 +186,14 @@ def main():
             familiares += len(publicados)
             cuits_familiares = sorted(declarados.get(persona['cuit'], []))
             if len(cuits_familiares) != len(publicados):
-                continue
+                cuits_familiares = [None] * len(publicados)
             for familiar, cuit in zip(publicados, cuits_familiares):
-                if coincide(familiar, api[cuit], ultimo_publicado):
+                registros = api.get(cuit)
+                if registros is None or not coincide(familiar, registros, ultimo_publicado):
+                    registros = {}
+                else:
                     actualizados += 1
-                    actualizar(familiar, api[cuit], meta, familiar['parentesco'])
+                actualizar(familiar, registros, meta, familiar['parentesco'])
 
         with open(f'web/public/{nombre}_full.json', 'w', encoding='utf-8') as f:
             json.dump(grupo, f, indent=2, ensure_ascii=False, sort_keys=True)
