@@ -44,6 +44,7 @@ jq → web/public/{legisladores,politicos,judicial,jgm}_full.json
 - **history.py** — Processes ArgentinaDatos JSON files into a CSV of political events: initial appointments, party/block switches, mandate endings.
 - **parse_bcra_file.py** — Parses the raw fixed-width `24DSF.txt`/`Maeent.txt` BCRA extracts for a given CUIT list, used for legisladores, políticos, judicial (magistrados federales), and JGM.
 - **merge.py** — The main enrichment script: matches legislator names across sources (token inclusion → fuzzy match ≥0.85 → manual exception overrides), attaches `hitos_personales`, detects `posible_credito`/`cambios_nivel` anomalies, normalizes by MEP/IPC. Auto-detects the latest BCRA period (`bcra/*DEUDORES`) and magistrados CSV by glob instead of hardcoded filenames.
+- **backfill_bcra_api.py** — Adds missing months to `web/public/*_full.json` from the public BCRA API, without the bulk extracts. Doesn't update `hipoteca_bcra` (only in `deudores.txt`). Warns when an entity hasn't reported the requested month.
 - **bcra_preferido_b.py** — Generates a CSV of everyone with "garantías preferidas B" in the BCRA, cross-referenced against legisladores/políticos/judicial. Auto-detects the latest DEUDORES/PADRON snapshot by glob.
 - **auditar_duplicados.py** — Flags suspicious near-duplicate debt entries across entities.
 - **parse_judicial_pdf.py**, **parse_padron.py**, **build_padron_index.py**, **search_padron.py**, **detect_new_hipotecas.py** — supporting tools for judicial PDFs and the padrón lookup index.

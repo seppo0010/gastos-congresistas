@@ -15,6 +15,7 @@ dist-ssr
 *.local
 out/afip/*
 out/ddjj/
+out/bcra_api/
 
 # Editor directories and files
 .vscode/*
